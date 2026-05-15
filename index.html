@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>E-Commerce Web Application</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f4f4f4;
+    }
+
+    header{
+      background:#007bff;
+      color:white;
+      padding:20px;
+      text-align:center;
+    }
+
+    .container{
+      width:90%;
+      margin:auto;
+      padding:20px 0;
+    }
+
+    h2{
+      margin-bottom:20px;
+    }
+
+    .products{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:20px;
+    }
+
+    .card{
+      background:white;
+      padding:15px;
+      border-radius:10px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+      text-align:center;
+    }
+
+    .card img{
+      width:100%;
+      height:180px;
+      object-fit:cover;
+      border-radius:8px;
+    }
+
+    .card h3{
+      margin:10px 0;
+    }
+
+    .card p{
+      color:green;
+      font-weight:bold;
+      margin-bottom:10px;
+    }
+
+    button{
+      background:#007bff;
+      color:white;
+      border:none;
+      padding:10px 15px;
+      border-radius:5px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#0056b3;
+    }
+
+    .cart{
+      margin-top:40px;
+      background:white;
+      padding:20px;
+      border-radius:10px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .cart ul{
+      list-style:none;
+      margin-top:10px;
+    }
+
+    .cart li{
+      padding:10px 0;
+      border-bottom:1px solid #ddd;
+      display:flex;
+      justify-content:space-between;
+    }
+
+    .total{
+      margin-top:15px;
+      font-size:20px;
+      font-weight:bold;
+      color:green;
+    }
+
+    .checkout{
+      margin-top:20px;
+      width:100%;
+      background:green;
+    }
+
+    .checkout:hover{
+      background:darkgreen;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>E-Commerce Web Application</h1>
+    <p>Simple Online Store</p>
+  </header>
+
+  <div class="container">
+
+    <h2>Products</h2>
+
+    <div class="products">
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff" alt="Shoes">
+        <h3>Shoes</h3>
+        <p>₹1999</p>
+        <button onclick="addToCart('Shoes',1999)">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30" alt="Watch">
+        <h3>Watch</h3>
+        <p>₹1499</p>
+        <button onclick="addToCart('Watch',1499)">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9" alt="Phone">
+        <h3>Smartphone</h3>
+        <p>₹24999</p>
+        <button onclick="addToCart('Smartphone',24999)">Add to Cart</button>
+      </div>
+
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e" alt="Headphones">
+        <h3>Headphones</h3>
+        <p>₹999</p>
+        <button onclick="addToCart('Headphones',999)">Add to Cart</button>
+      </div>
+
+    </div>
+
+    <div class="cart">
+      <h2>Shopping Cart</h2>
+
+      <ul id="cartItems"></ul>
+
+      <div class="total">
+        Total: ₹<span id="total">0</span>
+      </div>
+
+      <button class="checkout" onclick="checkout()">
+        Checkout
+      </button>
+    </div>
+
+  </div>
+
+  <script>
+    let total = 0;
+
+    function addToCart(product, price){
+
+      const cartItems = document.getElementById("cartItems");
+
+      const li = document.createElement("li");
+
+      li.innerHTML = `
+        ${product} - ₹${price}
+        <button onclick="removeItem(this, ${price})">Remove</button>
+      `;
+
+      cartItems.appendChild(li);
+
+      total += price;
+
+      document.getElementById("total").innerText = total;
+    }
+
+    function removeItem(button, price){
+
+      button.parentElement.remove();
+
+      total -= price;
+
+      document.getElementById("total").innerText = total;
+    }
+
+    function checkout(){
+
+      if(total === 0){
+        alert("Your cart is empty!");
+      }
+      else{
+        alert("Order placed successfully!");
+      }
+    }
+  </script>
+
+</body>
+</html>
